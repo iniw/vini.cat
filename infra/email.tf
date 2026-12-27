@@ -23,7 +23,7 @@ resource "cloudflare_dns_record" "dkim" {
   type    = "CNAME"
   content = "key${each.key}.dkimroot.purelymail.com"
   proxied = false
-  ttl     = 1
+  ttl     = 300
 }
 
 resource "cloudflare_dns_record" "dmarc" {
