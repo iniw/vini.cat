@@ -36,11 +36,11 @@ jobs:
             experimental-features = nix-command flakes
 
       - run: nix build
-      - run: nix develop -c wrangler deploy --config website/wrangler.jsonc --dry-run
+      - run: nix develop -c cf deploy ./result --dry-run
 
       - name: Deploy to Cloudflare
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: nix develop -c wrangler deploy --config website/wrangler.jsonc
+        run: nix develop -c cf deploy ./result

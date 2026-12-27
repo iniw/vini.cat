@@ -1,5 +1,6 @@
 .direnv/
 /result*
+.cloudflare/
 .wrangler/
 .dev.vars*
 .env

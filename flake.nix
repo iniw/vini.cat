@@ -31,7 +31,7 @@
             actionlint
             dnsutils
             opentofu
-            wrangler
+            cf
           ];
         };
       });
