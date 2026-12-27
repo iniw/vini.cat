@@ -8,3 +8,8 @@ terraform {
 }
 
 provider "cloudflare" {}
+
+provider "cloudflare" {
+  alias     = "workers"
+  api_token = var.workers_api_token
+}

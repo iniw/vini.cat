@@ -15,3 +15,10 @@ variable "website_domains" {
     error_message = "Only vini.cat and www.vini.cat can be attached to this Worker."
   }
 }
+
+variable "workers_api_token" {
+  description = "Workers token supplied through TF_VAR_workers_api_token."
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}
