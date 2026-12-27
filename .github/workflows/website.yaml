@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - website/**
+      - cloudflare.config.ts
       - flake.nix
       - flake.lock
       - package.nix
