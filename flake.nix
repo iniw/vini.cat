@@ -14,16 +14,9 @@
         ] (system: f inputs.nixpkgs.legacyPackages.${system});
     in
     {
-      packages = forAllSystems (
-        pkgs:
-        let
-          website = pkgs.callPackage ./package.nix { };
-        in
-        {
-          inherit website;
-          default = website;
-        }
-      );
+      packages = forAllSystems (pkgs: {
+        website = pkgs.callPackage ./website/package.nix { };
+      });
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {

@@ -36,7 +36,7 @@ jobs:
           extra-conf: |
             experimental-features = nix-command flakes
 
-      - run: nix build
+      - run: nix build .#website
       - run: nix develop -c cf deploy ./result --dry-run
 
       - name: Deploy to Cloudflare
