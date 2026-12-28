@@ -1,4 +1,4 @@
-resource "cloudflare_dns_record" "bluesky" {
+resource "cloudflare_dns_record" "atproto" {
   zone_id = var.zone_id
   name    = "_atproto.vini.cat"
   type    = "TXT"
